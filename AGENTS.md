@@ -47,3 +47,10 @@ let app = Router::new()
 ```
 
 Note: memory-serve 2.x requires axum 0.8+. For axum 0.7, use memory-serve 0.6.0 (older `load_assets!` macro API).
+
+## Favicon (required)
+
+Every app from this skeleton ships a favicon. `frontend/favicon.svg` is only a placeholder: replace it
+with an app-specific mark before the first deploy. The wiring is already in `frontend/index.html`
+(`<link rel="icon" ...>` plus a Trunk `copy-file` directive) and the backend serves it from the
+embedded `dist/`. Don't delete those lines when editing `index.html`.
