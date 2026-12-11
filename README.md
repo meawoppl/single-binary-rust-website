@@ -11,7 +11,8 @@ Cargo.toml                        # Workspace root (backend, frontend, shared)
 ├── shared/src/lib.rs             # Serde types used by both sides
 ├── frontend/
 │   ├── Trunk.toml                # WASM bundler config
-│   ├── index.html                # Trunk entry point
+│   ├── index.html                # Trunk entry point (links favicon.svg)
+│   ├── favicon.svg               # REQUIRED: replace the placeholder
 │   └── src/main.rs               # Yew App with routing
 ├── backend/
 │   ├── src/
@@ -33,6 +34,13 @@ Cargo.toml                        # Workspace root (backend, frontend, shared)
     ├── container.yml             # Docker image -> GHCR
     └── mobile-ios.yml            # optional Tauri iOS simulator build
 ```
+
+## Required in every app built from this skeleton
+
+- **A favicon.** `frontend/favicon.svg` is a placeholder; replace it with something specific to the
+  app before it goes anywhere near a URL bar. `index.html` already links it and tells Trunk to copy
+  it into `dist/`, so the backend serves it from the embedded assets at `/favicon.svg`. Keep it SVG
+  (one file, scales, dark-mode friendly); add a PNG fallback only if an old client needs it.
 
 ## Quick Start
 
