@@ -1,2 +1,13 @@
 [build]
 public_url = "/"
+
+[watch]
+watch = [".", "../shared/src"]
+
+[[proxy]]
+backend = "http://127.0.0.1:3000/api/"
+no_redirect = true
+
+[[proxy]]
+backend = "ws://127.0.0.1:3000/ws"
+ws = true

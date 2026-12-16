@@ -63,6 +63,18 @@ cargo run -p backend -- --dev-mode
 # -> http://localhost:3000
 ```
 
+## Frontend development
+
+After Quick Start, keep the backend running on port 3000. In a second terminal run:
+
+```sh
+(cd frontend && trunk serve)
+```
+
+Open <http://127.0.0.1:8080>. Trunk watches the frontend and shared Rust sources, reloads the browser after an edit, and forwards `/api/` and `/ws` to the running backend. Rebuild the backend when changing server behavior. Run a normal `trunk build` before checking the embedded application or restarting the backend in the one-server setup.
+
+For a shared-type change, `cargo test --locked -p shared` from the workspace root runs the Rust tests directly, including on a checkout without a built frontend. Use `cargo test --locked --workspace` after building the frontend for the full suite.
+
 ## Optional Mobile iOS CI
 
 The skeleton includes an optional `.github/workflows/mobile-ios.yml` lane for
